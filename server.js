@@ -28,7 +28,9 @@ app.get("/", (_req, res) => {
 
 function checkAccess(req, res, next) {
   const auth = req.header("authorization") || "";
-  const supplied = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  const supplied =
+    req.header("x-api-key") ||
+    (auth.startsWith("Bearer ") ? auth.slice(7) : "");
   const suppliedBuffer = Buffer.from(supplied);
   const expectedBuffer = Buffer.from(ACCESS_TOKEN);
 
