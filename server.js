@@ -8,8 +8,7 @@ import { z } from "zod";
 const PORT = Number(process.env.PORT || 3000);
 const ACCESS_TOKEN = process.env.MCP_ACCESS_TOKEN;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 if (!ACCESS_TOKEN || !GEMINI_API_KEY) {
   console.error("Missing GEMINI_API_KEY or MCP_ACCESS_TOKEN environment variable.");
   process.exit(1);
